@@ -1281,9 +1281,15 @@ footer{padding-bottom:110px}
     <h2 id="dgTitle">Tu diagnóstico comercial en 3 minutos</h2>
     <div class="dg-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <fieldset class="dg-step" data-step="0">
-      <p class="dg-lead">Con unos pocos datos te mostramos dónde se pierde tu venta, cuánto podrías crecer y qué hacer primero. Al final te llevas tu plan en PDF.</p>
-      <ol class="dg-how"><li><b>1</b><span><strong>Tu negocio</strong>Tipo de cliente, sector y ciclo de venta</span></li><li><b>2</b><span><strong>Tus números</strong>Prospectos, contacto y conversión</span></li><li><b>3</b><span><strong>Tu plan</strong>Diagnóstico, consejos y ruta con Xsell</span></li></ol>
-      <div class="dg-actions"><span></span><button class="btn btn-orange" type="button" data-go="1">Empezar →</button></div>
+      <p class="dg-lead">Te mostramos dónde se pierde tu venta, cuánto podrías crecer y qué hacer primero. Primero, <b>¿a quién le enviamos tu diagnóstico?</b></p>
+      <div class="fields2">
+          <div class="field"><label for="d_nomr">Nombre y apellido</label><input id="d_nomr" name="nombre_rapido" required autocomplete="name" maxlength="120"></div>
+          <div class="field"><label for="d_empr">Empresa</label><input id="d_empr" name="empresa_rapido" required autocomplete="organization" maxlength="120"></div>
+          <div class="field"><label for="d_celr">Celular</label><input id="d_celr" name="celular_rapido" type="tel" required autocomplete="tel" placeholder="9XX XXX XXX" maxlength="20"></div>
+          <div class="field"><label for="d_mailr">Correo</label><input id="d_mailr" name="correo_rapido" type="email" required autocomplete="email" maxlength="180"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="d_okr" required> Acepto que Xsell use estos datos para enviarme mi diagnóstico y contactarme, según la Ley N.° 29733 de Protección de Datos Personales.</label>
+      <div class="dg-actions"><span class="dg-fine" style="margin:0">Toma 3 minutos · sin costo</span><button class="btn btn-orange" type="button" data-go="1">Empezar mi diagnóstico →</button></div>
     </fieldset>
     <fieldset class="dg-step" data-step="1" hidden>
       <legend>1 · Tu negocio</legend>
@@ -1313,13 +1319,6 @@ footer{padding-bottom:110px}
       <legend>Tu diagnóstico</legend>
       <div class="dg-lead-gate">
         <div class="dlg-head"><span class="dlg-ic" aria-hidden="true">✉️</span><div><b>Recibe tu diagnóstico completo</b><span>Déjanos tus datos para desbloquear tu diagnóstico; también te lo enviamos a tu correo, ya preparado con tu nombre y tu empresa.</span></div></div>
-        <div class="fields2">
-          <div class="field"><label for="d_nomr">Nombre y apellido</label><input id="d_nomr" name="nombre_rapido" required autocomplete="name" maxlength="120"></div>
-          <div class="field"><label for="d_empr">Empresa</label><input id="d_empr" name="empresa_rapido" required autocomplete="organization" maxlength="120"></div>
-          <div class="field"><label for="d_celr">Celular</label><input id="d_celr" name="celular_rapido" type="tel" required autocomplete="tel" placeholder="9XX XXX XXX" maxlength="20"></div>
-          <div class="field"><label for="d_mailr">Correo</label><input id="d_mailr" name="correo_rapido" type="email" required autocomplete="email" maxlength="180"></div>
-        </div>
-        <label class="check"><input type="checkbox" id="d_okr" required> Acepto que Xsell use estos datos para enviarme mi diagnóstico y contactarme, según la Ley N.° 29733 de Protección de Datos Personales.</label>
         <button class="btn btn-orange" type="button" id="dgUnlock">Ver mi diagnóstico completo →</button>
       </div>
       <div class="rp-shell locked" id="rpShell">
@@ -1376,7 +1375,8 @@ const CONFIG = {
 };
 
 /* Envía los datos de un formulario directo a HubSpot (Forms API), sin backend propio */
-async function sendToHubSpot(fields){
+async function sendToHubSpot(fields, opts){
+  opts = opts || {};
   const hutkMatch = document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/);
   const payload = {
     fields: Object.entries(fields)
@@ -1389,6 +1389,7 @@ async function sendToHubSpot(fields){
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
   });
   if (!r.ok) throw new Error("No se pudo enviar a HubSpot (" + r.status + ")");
+  if (opts.silent) return r;
   /* Google Ads: cuenta un lead (una sola vez por visita) cuando el formulario llega bien a HubSpot */
   if (!window.__xsellConvSent && typeof gtag === "function"){
     window.__xsellConvSent = true;
@@ -1661,6 +1662,7 @@ function waLink(text){
     if (n === 2) mini();
     if (n === 4){
       report();
+      if (unlocked) st.className = "form-msg ok", st.textContent = "¡Listo! Este es tu diagnóstico. Te lo enviamos también a tu correo.";
       $("#rpShell").classList.toggle("locked", !unlocked);
       $("#dgUnlockedActions").hidden = !unlocked;
       $("#dgFine").hidden = !unlocked;
@@ -1675,7 +1677,7 @@ function waLink(text){
     const first = steps[n].querySelector("input:not([type=hidden]),select,button.btn-orange"); if (first) first.focus({ preventScroll: true });
     f.scrollTop = 0; dlg.scrollTop = 0;
   };
-  const open = e => { if (e) e.preventDefault(); if (window.XSELL_CTX && XSELL_CTX.sector){ const s = $("#d_sector"); [...s.options].forEach(o => { if (o.text === XSELL_CTX.sector) s.value = o.text; }); } unlocked = false; go(0); f.dataset.openedAt = Date.now(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); };
+  const open = e => { if (e) e.preventDefault(); if (window.XSELL_CTX && XSELL_CTX.sector){ const s = $("#d_sector"); [...s.options].forEach(o => { if (o.text === XSELL_CTX.sector) s.value = o.text; }); } unlocked = !!window.__dgLead; go(window.__dgLead ? 1 : 0); f.dataset.openedAt = Date.now(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); };
   window.openDiag = open;
   if (/^#diagn/i.test(location.hash) || /[?&]diagnostico=1/.test(location.search)) setTimeout(open, 600);
   document.querySelectorAll(".js-diag").forEach(b => b.addEventListener("click", open));
@@ -1687,7 +1689,25 @@ function waLink(text){
     if (bad){ st.className = "form-msg err"; st.textContent = "Completa los campos marcados para continuar."; if (bad.type !== "radio") bad.reportValidity(); else bad.closest(".opts").scrollIntoView({ block: "center" }); return false; }
     return true;
   };
-  f.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; const n = +b.dataset.go; if (n > cur && !valid(cur)) return; go(n); });
+  f.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; const n = +b.dataset.go; if (n > cur && !valid(cur)) return;
+    /* Datos al inicio: apenas deja su contacto, el lead ya llega a HubSpot (aunque luego no termine) */
+    if (cur === 0 && n === 1 && !window.__dgLead){
+      const d = Object.fromEntries(new FormData(f).entries());
+      const openedAt = +f.dataset.openedAt || 0;
+      window.__dgLead = { correo: d.correo_rapido };
+      unlocked = true;
+      if (!(openedAt && Date.now() - openedAt < 2500)){
+        sendToHubSpot({ email: d.correo_rapido, firstname: d.nombre_rapido, company: d.empresa_rapido, mobilephone: d.celular_rapido,
+          message: "DIAGNÓSTICO WEB XSELL · empezó el diagnóstico (dejó sus datos al inicio)" }).catch(() => {});
+      }
+    }
+    if (n === 4 && window.__dgLead && !window.__dgLeadFin){
+      window.__dgLeadFin = true;
+      setTimeout(() => { const d = Object.fromEntries(new FormData(f).entries());
+        sendToHubSpot({ email: d.correo_rapido, firstname: d.nombre_rapido, company: d.empresa_rapido, mobilephone: d.celular_rapido,
+          message: "DIAGNÓSTICO WEB XSELL · terminó y vio su diagnóstico" + (d.sector ? " | Sector: " + d.sector : "") + (R ? " | Ventas hoy: " + fmt(R.S0) + " | Potencial: " + fmt(R.S2) + " | Etapa: " + R.focus : "") }, { silent: true }).catch(() => {}); }, 300);
+    }
+    go(n); });
 
   /* Números en vivo */
   const val = () => {
