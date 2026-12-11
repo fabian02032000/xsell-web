@@ -934,6 +934,22 @@ footer .wrap{position:relative;z-index:1}
 .dg-lead-gate[hidden]{display:none}
 .dg-lead-gate .btn{align-self:flex-start}
 .rp-shell{grid-column:1/-1;position:relative}
+.rp-top{padding:18px;border-radius:18px;background:var(--surface-2)}
+.dg-demo{grid-column:1/-1;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:18px;border:1px dashed color-mix(in srgb,var(--orange) 55%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--purple) 14%,var(--surface)),var(--surface))}
+.dd-tag{align-self:flex-start;font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange)}
+.dd-big{font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,2.3vw,1.3rem);line-height:1.3;margin:0}
+.dd-big em{font-style:normal;color:var(--orange)}
+.dd-bars{display:flex;flex-direction:column;gap:8px}
+.dd-bars div{display:grid;grid-template-columns:150px 1fr 40px;align-items:center;gap:10px}
+.dd-bars small{font-size:.8rem;color:var(--muted)}
+.dd-bars i{display:block;height:12px;border-radius:99px;background:color-mix(in srgb,var(--text) 22%,transparent)}
+.dd-bars .best i{background:linear-gradient(90deg,var(--purple),var(--orange))}
+.dd-bars b{font-family:var(--impact);font-size:1.1rem;text-align:right}
+.dd-get{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.dd-get li{padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:.84rem;color:var(--muted)}
+.dd-get b{display:block;color:var(--text);font-family:var(--display)}
+.dd-fine{font-size:.74rem;color:var(--muted);font-style:italic}
+@media (max-width:560px){.dd-bars div{grid-template-columns:110px 1fr 32px}.dd-get li{font-size:.76rem;padding:8px 10px}}
 .rp-shell.locked .rp{filter:blur(9px);user-select:none;pointer-events:none}
 .rp-lock{display:none}
 .rp-shell.locked .rp-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;border-radius:16px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
@@ -1281,9 +1297,15 @@ footer{padding-bottom:110px}
     <h2 id="dgTitle">Tu diagnóstico comercial en 3 minutos</h2>
     <div class="dg-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <fieldset class="dg-step" data-step="0">
-      <p class="dg-lead">Responde unas preguntas rápidas sobre tu negocio y te mostramos dónde se pierde tu venta, cuánto podrías crecer y qué hacer primero. Al final te llevas tu plan en PDF.</p>
-      <ol class="dg-how"><li><b>1</b><span><strong>Tu negocio</strong>Tipo de cliente, sector y ciclo de venta</span></li><li><b>2</b><span><strong>Tus números</strong>Prospectos, contacto y conversión</span></li><li><b>3</b><span><strong>Tu plan</strong>Diagnóstico, consejos y ruta con Xsell</span></li></ol>
-      <div class="dg-actions"><span class="dg-fine" style="margin:0">Toma 3 minutos · sin costo</span><button class="btn btn-orange" type="button" data-go="1">Empezar →</button></div>
+      <p class="dg-lead">Ingresa tus números del mes y en 3 minutos te mostramos <b>cuánto estás dejando de vender</b>, dónde se pierde la venta y qué hacer primero.</p>
+      <div class="dg-demo" aria-label="Ejemplo del resultado">
+        <span class="dd-tag">Así se ve tu resultado · ejemplo</span>
+        <p class="dd-big">Podrías pasar de <em>15</em> a <em>29 ventas al mes</em>: unos S/ 7,125 más cada mes.</p>
+        <div class="dd-bars"><div><small>Hoy</small><i style="width:38%"></i><b>15</b></div><div><small>Con más contacto</small><i style="width:62%"></i><b>23</b></div><div class="best"><small>Contacto + mejor cierre</small><i style="width:100%"></i><b>29</b></div></div>
+        <ul class="dd-get"><li><b>Tu número clave</b>cuánto más podrías vender al mes</li><li><b>Dónde se pierde</b>contacto, cierre o seguimiento</li><li><b>Qué hacer primero</b>3 consejos y el modelo que te conviene</li><li><b>Tu PDF</b>para compartirlo con tu equipo</li></ul>
+        <span class="dd-fine">Ejemplo con datos de una empresa de retail ficticia: 1,000 prospectos, 30% de contacto, 5% de cierre y ticket de S/ 500.</span>
+      </div>
+            <div class="dg-actions"><span class="dg-fine" style="margin:0">Toma 3 minutos · sin costo</span><button class="btn btn-orange" type="button" data-go="1">Empezar →</button></div>
     </fieldset>
     <fieldset class="dg-step" data-step="1" hidden>
       <legend>1 · Tu negocio</legend>
@@ -1311,19 +1333,21 @@ footer{padding-bottom:110px}
     </fieldset>
     <fieldset class="dg-step" data-step="4" hidden>
       <legend>Tu diagnóstico</legend>
+      <div class="rp rp-top" id="dgTop"></div>
       <div class="dg-lead-gate">
-        <div class="dlg-head"><span class="dlg-ic" aria-hidden="true">✉️</span><div><b>Recibe tu diagnóstico completo</b><span>Tu diagnóstico está listo. Déjanos tu nombre, empresa y correo para verlo y descargarlo en PDF.</span></div></div>
+        <div class="dlg-head"><span class="dlg-ic" aria-hidden="true">✉️</span><div><b>Desbloquea tu plan completo</b><span>Ya sabes cuánto podrías crecer. Déjanos tus datos para ver qué hacer primero, el modelo que te conviene y descargar tu PDF.</span></div></div>
         <div class="fields2">
-          <div class="field"><label for="d_nomr">Nombre</label><input id="d_nomr" name="nombre_rapido" required autocomplete="name" maxlength="120"></div>
-          <div class="field"><label for="d_empr">Empresa</label><input id="d_empr" name="empresa_rapido" required autocomplete="organization" maxlength="120"></div>
-          <div class="field full"><label for="d_mailr">Correo</label><input id="d_mailr" name="correo_rapido" type="email" required autocomplete="email" maxlength="180"></div>
+          <div class="field full"><label for="d_nomr">Nombre / Empresa</label><input id="d_nomr" name="nombre_empresa" required autocomplete="name" maxlength="160" placeholder="Ej.: Ana Pérez / Grupo Andino"></div>
+          <input type="hidden" name="nombre_rapido" id="d_nomr_h"><input type="hidden" name="empresa_rapido" id="d_empr">
+          <div class="field"><label for="d_mailr">Correo</label><input id="d_mailr" name="correo_rapido" type="email" required autocomplete="email" maxlength="180"></div>
+          <div class="field"><label for="d_celr">Número de celular</label><input id="d_celr" name="celular_rapido" type="tel" required autocomplete="tel" placeholder="9XX XXX XXX" maxlength="20"></div>
         </div>
         <label class="check"><input type="checkbox" id="d_okr" required> Acepto que Xsell use estos datos para enviarme mi diagnóstico y contactarme (Ley N.° 29733).</label>
-        <button class="btn btn-orange" type="button" id="dgUnlock">Ver y descargar mi diagnóstico →</button>
+        <button class="btn btn-orange" type="button" id="dgUnlock">Ver mi plan completo →</button>
       </div>
       <div class="rp-shell locked" id="rpShell">
         <div class="rp" id="dgReport"></div>
-        <div class="rp-lock"><span aria-hidden="true">🔒</span><b>Completa tus datos arriba para desbloquear tu diagnóstico</b></div>
+        <div class="rp-lock"><span aria-hidden="true">🔒</span><b>Completa tus datos arriba para ver tu plan</b></div>
       </div>
       <p class="dg-fine" id="dgFine" hidden>Ya desbloqueaste tu diagnóstico: descarga tu PDF o agenda tu Fotografía Comercial Xsell (72 h), sin costo.</p>
       <div class="dg-actions"><button class="btn btn-ghost" type="button" data-go="2">← Ajustar datos</button><span style="display:flex;gap:10px;flex-wrap:wrap" id="dgUnlockedActions" hidden><button class="btn btn-ghost" type="button" id="dgPdf">Descargar PDF</button><button class="btn btn-orange" type="button" data-go="5">Agendar mi Fotografía Comercial (72 h)</button></span></div>
@@ -1735,12 +1759,13 @@ function waLink(text){
   const report = () => {
     R = calc(); const { x, c2, v2, S0, S1, S2, model, tips, notes, focus } = R;
     const up = S2 - S0;
-    $("#dgReport").innerHTML =
+    $("#dgTop").innerHTML =
       '<p class="rp-big">' + (up >= 1 ? 'Podrías pasar de <em>' + fmt(S0) + '</em> a <em>' + fmt(S2) + ' ventas al mes</em>: unos ' + money(up * x.t) + ' más cada mes.' : 'Tus números ya son buenos: el reto es sostenerlos y hacer que tus clientes vuelvan.') + '</p>' +
       (notes.length ? '<p class="dg-hint" style="margin:0">' + notes.join(" ") + '</p>' : '') +
       '<div class="rp-cols"><div><small>Hoy</small><b>' + fmt(S0) + '</b><span>ventas · ' + Math.round(x.c*100) + '% contacto · ' + Math.round(x.v*100) + '% cierre</span></div>' +
       '<div><small>Con más contacto</small><b>' + fmt(S1) + '</b><span>ventas · ' + Math.round(c2*100) + '% contacto</span></div>' +
-      '<div class="best"><small>Contacto + mejor cierre</small><b>' + fmt(S2) + '</b><span>ventas · ' + Math.round(v2*100) + '% cierre · ' + money(S2 * x.t) + '</span></div></div>' +
+      '<div class="best"><small>Contacto + mejor cierre</small><b>' + fmt(S2) + '</b><span>ventas · ' + Math.round(v2*100) + '% cierre · ' + money(S2 * x.t) + '</span></div></div>';
+    $("#dgReport").innerHTML =
       '<div class="rp-tags"><span><i>Etapa prioritaria:</i> ' + focus + '</span><span><i>Modelo sugerido:</i> ' + model[0] + '</span></div>' +
       '<h4>Consejos para empezar hoy</h4><ul>' + tips.map(t => '<li>' + t + '</li>').join("") + '</ul>' +
       '<h4>Tu ruta con Xsell</h4><ol>' +
@@ -1815,7 +1840,10 @@ function waLink(text){
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" })); a.download = "Diagnostico-Comercial-" + (slug(quick.empresa || quick.nombre) || "Xsell") + ".pdf";
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   }
+  const splitNE = () => { const v = ($("#d_nomr").value || "").trim(); const m = v.split(/\s*(?:\/|\||–|—| - |,)\s*/); $("#d_nomr_h").value = (m[0] || v).trim(); $("#d_empr").value = m.length > 1 ? m.slice(1).join(" ").trim() : ""; };
+  $("#d_nomr").addEventListener("input", splitNE);
   $("#dgUnlock").addEventListener("click", async () => {
+    splitNE();
     const gate = f.querySelector(".dg-lead-gate");
     const els = [...gate.querySelectorAll("[required]")];
     const bad = els.find(el => !el.checkValidity());
