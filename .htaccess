@@ -4,6 +4,9 @@
 # Forzar HTTPS siempre
 <IfModule mod_rewrite.c>
   RewriteEngine On
+# Una sola dirección oficial: www.wexsell.co lleva a wexsell.co (conserva la ruta y los parámetros de anuncios)
+  RewriteCond %{HTTP_HOST} ^www\.wexsell\.co$ [NC]
+  RewriteRule ^ https://wexsell.co%{REQUEST_URI} [L,R=301]
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # La portada se muestra como wexsell.co/ y no como /index.html
