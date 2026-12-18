@@ -231,7 +231,7 @@
       "Se nota que esto te tiene cansado, y es normal: vender sin resultados desgasta a cualquiera. Vamos a ver juntos dónde se está escapando tu venta."
     ],
     frustracion: [
-      "Tienes razón en pedirme más precisión, disculpa. Cuéntame con tus palabras qué necesitas y te respondo directo; y si prefieres hablar con una persona, Ingrid, nuestra Asesora Comercial, te contacta.",
+      "Tienes razón en pedirme más precisión, disculpa. Cuéntame con tus palabras qué necesitas y te respondo directo; y si prefieres hablar con una persona, Ingrid, nuestra Gestora de Conexiones Estratégicas, te contacta.",
       "Perdón si no te entendí bien. Intentemos de nuevo: ¿tu duda es sobre precios, sobre cómo trabajamos o sobre un problema de ventas de tu empresa?"
     ],
     repetido: "Me escribiste lo mismo, así que quizá mi respuesta no te sirvió. ¿Lo vemos desde otro ángulo? Cuéntame un poco de tu empresa y te doy algo más concreto, o si prefieres, Ingrid te contacta directamente.",
@@ -241,7 +241,7 @@
     ],
     nada: [
       "Buena pregunta. No quiero darte una respuesta a medias: eso lo resolvemos mejor conversando de tu caso puntual. En la Fotografía Comercial Xsell, sin costo, un KAM revisa tu negocio en 72 horas y te responde con información real. ¿Te gustaría agendarla?",
-      "Esa es una consulta que merece una respuesta precisa y no una genérica. Lo mejor es que Ingrid, nuestra Asesora Comercial, la vea contigo. ¿Te parece si me dejas tus datos y te contacta?",
+      "Esa es una consulta que merece una respuesta precisa y no una genérica. Lo mejor es que Ingrid, nuestra Gestora de Conexiones Estratégicas, la vea contigo. ¿Te parece si me dejas tus datos y te contacta?",
       "Quiero ayudarte bien con eso. ¿Me das un poco más de contexto? Por ejemplo, a qué se dedica tu empresa y qué te gustaría mejorar en tus ventas."
     ]
   };

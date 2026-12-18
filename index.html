@@ -422,6 +422,8 @@ section.block{padding-block:96px;border-top:1px solid var(--line)}
 .client:hover{border-color:var(--orange);transform:translateY(-3px)}
 .sic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--magenta) 55%,var(--orange));color:#fff;margin-bottom:6px;box-shadow:0 14px 30px -14px var(--orange)}
 .sic svg{width:30px;height:30px}
+a.card.client{color:inherit;text-decoration:none}
+.client .sec-go{font-size:.82rem;font-weight:700;color:var(--orange-2);margin-top:2px}
 .client b{font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
 .client span{color:var(--muted);font-size:.9rem}
 .client.foto{min-height:210px;justify-content:flex-end;border-color:rgba(255,255,255,.08);background:linear-gradient(90deg,rgba(18,10,28,.9) 0%,rgba(18,10,28,.66) 38%,rgba(40,12,60,.2) 75%,rgba(40,12,60,.05)),linear-gradient(0deg,rgba(18,10,28,.7),transparent 60%),var(--img) center 45%/cover no-repeat,#120A1C!important}
@@ -734,7 +736,7 @@ footer{margin-top:96px;position:relative;overflow:hidden;overflow:clip}
 .f-wrapper{position:relative;z-index:1;padding-block:92px 120px;background-repeat:no-repeat,no-repeat;background-position:top,left 56px;background-size:100% 56px,100% calc(100% - 56px);background-image:linear-gradient(180deg,transparent,var(--bg)),linear-gradient(var(--bg),var(--bg))}
 .f-wrapper::before{content:"XSELL";position:absolute;left:50%;bottom:-.16em;transform:translateX(-50%);font-family:var(--impact);font-size:clamp(5rem,20vw,14rem);line-height:1;color:color-mix(in srgb,var(--orange) 55%,var(--purple-2) 45%);opacity:.16;filter:blur(7px);pointer-events:none;white-space:nowrap;z-index:0;letter-spacing:-.01em}
 footer .wrap{position:relative;z-index:1}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:28px}
 @media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.fgrid{grid-template-columns:1fr}}
 .fcol{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -1262,9 +1264,9 @@ footer{padding-bottom:110px}
         <h2>Sectores <em>especialistas</em></h2>
       </div>
       <div class="grid clients" data-reveal-group>
-<div class="card client foto" style="--img:url(sector-telecom.webp)"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19a9 9 0 0 1 0-12.7M8 16a5 5 0 0 1 0-7M19 19a9 9 0 0 0 0-12.7M16 16a5 5 0 0 0 0-7"/><circle cx="12" cy="12.5" r="1.8"/></svg></span><b>Telecomunicaciones</b></div><div class="card client foto" style="--img:url(sector-retail.webp)"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/></svg></span><b>Retail</b></div><div class="card client foto" style="--img:url(sector-banca.webp)"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><b>Banca y seguros</b></div><div class="card client foto" style="--img:url(sector-automotriz.webp)"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 13"/><rect x="3" y="13" width="18" height="5" rx="2"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg></span><b>Automotriz</b></div><div class="card client foto" style="--img:url(sector-salud.webp)"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7 12h3l1.5-2.5L13 14l1.5-2H17"/></svg></span><b>Salud</b></div><div class="card client foto" style="--img:url(sector-consumo.webp)"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8M12 12v8"/></svg></span><b>Consumo masivo</b></div>
+<a class="card client foto" href="/telecomunicaciones" target="_blank" rel="noopener" aria-label="Fuerza de ventas para telecomunicaciones" style="--img:url(sector-telecom.webp)"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19a9 9 0 0 1 0-12.7M8 16a5 5 0 0 1 0-7M19 19a9 9 0 0 0 0-12.7M16 16a5 5 0 0 0 0-7"/><circle cx="12" cy="12.5" r="1.8"/></svg></span><b>Telecomunicaciones</b><span class="sec-go">Ver más →</span></a><a class="card client foto" href="/retail" target="_blank" rel="noopener" aria-label="Fuerza de ventas para retail" style="--img:url(sector-retail.webp)"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/></svg></span><b>Retail</b><span class="sec-go">Ver más →</span></a><a class="card client foto" href="/banca-y-seguros" target="_blank" rel="noopener" aria-label="Fuerza de ventas para banca y seguros" style="--img:url(sector-banca.webp)"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><b>Banca y seguros</b><span class="sec-go">Ver más →</span></a><a class="card client foto" href="/automotriz" target="_blank" rel="noopener" aria-label="Fuerza de ventas para automotriz" style="--img:url(sector-automotriz.webp)"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 13"/><rect x="3" y="13" width="18" height="5" rx="2"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg></span><b>Automotriz</b><span class="sec-go">Ver más →</span></a><a class="card client foto" href="/salud" target="_blank" rel="noopener" aria-label="Fuerza de ventas para salud" style="--img:url(sector-salud.webp)"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7 12h3l1.5-2.5L13 14l1.5-2H17"/></svg></span><b>Salud</b><span class="sec-go">Ver más →</span></a><a class="card client foto" href="/consumo-masivo" target="_blank" rel="noopener" aria-label="Fuerza de ventas para consumo masivo" style="--img:url(sector-consumo.webp)"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8M12 12v8"/></svg></span><b>Consumo masivo</b><span class="sec-go">Ver más →</span></a>
       </div>
-      <p class="more-sec">…también inmobiliaria, educación y muchos sectores más</p>
+      <p class="more-sec">…también inmobiliaria, educación y muchos sectores más · <a href="/inmobiliaria" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Fuerza de ventas para inmobiliarias →</a></p>
     </div>
   </section>
 
@@ -1289,7 +1291,7 @@ footer{padding-bottom:110px}
           </form>
         </div>
         <div class="person">
-          <div class="who" style="display:flex;align-items:center;gap:14px"><div class="ph" id="cPhoto" aria-hidden="true">I</div><div><b id="cName">Ingrid</b><span id="cRole">Asesora Comercial</span></div></div>
+          <div class="who" style="display:flex;align-items:center;gap:14px"><div class="ph" id="cPhoto" aria-hidden="true">I</div><div><b id="cName">Ingrid</b><span id="cRole">Gestora de Conexiones Estratégicas</span></div></div>
           <div class="row"><span class="k">Correo</span><div class="copyline"><span class="val" id="cMail" style="font-size:.98rem"></span></div></div>
           <div class="row"><span class="k">¿Prefieres ver tus números primero?</span><button class="btn btn-ghost js-diag" type="button" style="align-self:flex-start">Haz tu diagnóstico gratis en 3 minutos</button></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
@@ -1393,7 +1395,8 @@ footer{padding-bottom:110px}
       <div class="fcol fbrand"><img src="logo.webp" alt="Xsell" width="96" height="35"><p class="slogan">Multiplicamos <em>tus resultados</em></p><p class="fsm">Agencia de ventas. 14 años convirtiendo oportunidades en ventas.</p><button class="btn btn-orange js-diag" type="button">Diagnóstico gratuito</button></div>
       <div class="fcol"><h4>Explora</h4><a href="#multiplicadores">Multiplicadores</a><a href="#caso">Casos</a><a href="#modelos">Modelos de cierre</a><a href="#proceso">Cómo trabajamos</a><a href="#sectores">Sectores</a></div>
       <div class="fcol"><h4>Xsell</h4><a href="/nosotros">Nosotros</a><a href="/cultura">Cultura</a><a href="#contacto">Contacto</a><a href="#chat" class="js-ai">Pregúntanos en el chat</a></div>
-      <div class="fcol"><h4>Presencia</h4><span>Perú</span><span>Argentina</span><span>Chile</span></div>
+      <div class="fcol"><h4>Sectores</h4><a href="/automotriz" target="_blank" rel="noopener">Automotriz</a><a href="/retail" target="_blank" rel="noopener">Retail</a><a href="/telecomunicaciones" target="_blank" rel="noopener">Telecomunicaciones</a><a href="/banca-y-seguros" target="_blank" rel="noopener">Banca y seguros</a><a href="/salud" target="_blank" rel="noopener">Salud</a><a href="/consumo-masivo" target="_blank" rel="noopener">Consumo masivo</a><a href="/inmobiliaria" target="_blank" rel="noopener">Inmobiliaria</a></div>
+    <div class="fcol"><h4>Presencia</h4><span>Perú</span><span>Argentina</span><span>Chile</span></div>
     </div>
     <div class="wrap fbot"><span>© <span id="yr">2026</span> Xsell. Todos los derechos reservados.</span><span>Lima, Perú</span><span class="flegal"><a href="/terminos">Términos y Condiciones</a><a href="/privacidad">Política de Privacidad</a></span></div>
   </div>
@@ -1404,7 +1407,7 @@ footer{padding-bottom:110px}
 <script>
 /* ====== DATOS QUE PUEDES EDITAR ====== */
 const CONFIG = {
-  contacto: { nombre: "Ingrid", cargo: "Asesora Comercial", correo: "ingrid.mio@3eriza.com.pe", foto: "ingrid.webp" }, // el teléfono ya no se muestra en la web (uso interno solo por WhatsApp abajo)
+  contacto: { nombre: "Ingrid", cargo: "Gestora de Conexiones Estratégicas", correo: "ingrid.mio@3eriza.com.pe", foto: "ingrid.webp" }, // el teléfono ya no se muestra en la web (uso interno solo por WhatsApp abajo)
   whatsapp: "51980692128", // número con código de país, solo dígitos
   diagnostico: { correo: "" }, // ya no se usa para enviar (los leads van a HubSpot), se deja por compatibilidad
   hubspot: { portalId: "4934520", formId: "a5d4bc5a-b046-495c-8503-122ea67e69a8" } // Formulario "Xsell Web - Fotografía Comercial (Chat)"
@@ -1551,10 +1554,10 @@ const FALLBACK = [
   {k:["qué hace","que hace","quiénes","quienes","xsell","agencia","nosotros","servicio","multiplicador"],
    a:"Xsell es una agencia de ventas con 14 años en el mercado. Somos socios estratégicos: perfilamos a tus prospectos, los convertimos en ventas y hacemos que tus clientes vuelvan a comprar, por todos los canales. Nuestra meta es una sola: multiplicar tus resultados. ¿Pides tu diagnóstico gratuito?"},
   {k:["contacto","hablar","llamar","teléfono","telefono","correo","ingrid","asesor"],
-   a:"Con gusto te contacta Ingrid, nuestra Asesora Comercial. Lo más rápido es que me dejes tu nombre y tu empresa aquí mismo y ella te escribe directamente; si prefieres, también puedes hacer tu diagnóstico gratuito desde la web.",
+   a:"Con gusto te contacta Ingrid, nuestra Gestora de Conexiones Estratégicas. Lo más rápido es que me dejes tu nombre y tu empresa aquí mismo y ella te escribe directamente; si prefieres, también puedes hacer tu diagnóstico gratuito desde la web.",
    lead:true}
 ];
-const FALLBACK_DEFAULT = "Buena pregunta. Para darte una respuesta precisa, lo mejor es que lo converses con Ingrid, nuestra Asesora Comercial. En Xsell ayudamos a empresas a vender más con un equipo comercial que trabaja por resultados. ¿Agendamos tu Fotografía Comercial Xsell?";
+const FALLBACK_DEFAULT = "Buena pregunta. Para darte una respuesta precisa, lo mejor es que lo converses con Ingrid, nuestra Gestora de Conexiones Estratégicas. En Xsell ayudamos a empresas a vender más con un equipo comercial que trabaja por resultados. ¿Agendamos tu Fotografía Comercial Xsell?";
 const OFFTOPIC = ["clima","fútbol","futbol","receta","chiste","película","pelicula","música","musica","horóscopo","horoscopo","tarea","poema"];
 const GREET_RE = /^(hola+|holis|hello|hi|hey|buenas|buen[oa]s?\s*(d[ií]as?|tardes|noches)?|qu[eé]\s*tal|saludos)[\s!¡¿?.,]*$/;
 
@@ -2092,7 +2095,7 @@ function goFor(q){ const g = GO.find(r => r[0].test(q)); return g ? [g[1], g[2]]
 /* ====== Chat ====== */
 const chat = $("#chat"), form = $("#askForm"), input = $("#q"), sendBtn = $("#sendBtn");
 const history = [];
-window.XSELL_CTX = { sector: "" };
+window.XSELL_CTX = { sector: (new URLSearchParams(location.search).get("sector") || "").slice(0, 40) };
 let busy = false, samplerP = null;
 const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
 function getSampler(){ if (!samplerP) samplerP = (window.claude && window.claude.use) ? window.claude.use("sample").catch(() => null) : Promise.resolve(null); return samplerP; }

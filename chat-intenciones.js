@@ -25,7 +25,7 @@
     r: ["¡Gracias por conversar{,nombre}! Te deseo muchas ventas. Cuando quieras, aquí estaremos para ayudarte a multiplicar tus resultados.", "¡Hasta pronto{,nombre}! Fue un gusto. Si te animas, tu Fotografía Comercial Xsell te espera, sin costo."], acciones: false },
   { id: "bot", social: true, pr: 4,
     p: ["=hablo con una persona", "=estoy hablando con", "maquina", "=es una persona", "eres un bot", "eres bot", "eres robot", "eres humano", "eres una persona", "hablo con una persona", "hablo con un robot", "eres real", "eres ia", "inteligencia artificial", "eres una ia", "chatgpt", "eres chatgpt", "quien eres", "con quien hablo", "quien me responde", "eres una maquina", "eres automatico", "persona real"],
-    r: ["Soy el asistente virtual de Xsell: respondo al toque las dudas más comunes. Pero detrás hay personas reales: si quieres, Ingrid, nuestra Asesora Comercial, te contacta directamente. ¿Te gustaría?", "Soy un asistente automático de Xsell, y estoy para ayudarte rápido. Cuando quieras hablar con una persona, déjame tus datos y Ingrid te escribe."], lead: false, pend: "agendar" },
+    r: ["Soy el asistente virtual de Xsell: respondo al toque las dudas más comunes. Pero detrás hay personas reales: si quieres, Ingrid, nuestra Gestora de Conexiones Estratégicas, te contacta directamente. ¿Te gustaría?", "Soy un asistente automático de Xsell, y estoy para ayudarte rápido. Cuando quieras hablar con una persona, déjame tus datos y Ingrid te escribe."], lead: false, pend: "agendar" },
   { id: "tu_nombre", social: true, pr: 4,
     p: ["=cual es tu nombre", "=tienes nombre", "=como te llamas", "como te llamas", "cual es tu nombre", "tienes nombre", "tu nombre"],
     no: ["mi nombre"],
@@ -84,7 +84,7 @@
     k: ["oficina", "direccion", "distrito", "ubicacion", "sede", "local"],
     p: ["oficina", "direccion", "donde quedan", "ubicacion", "visitarlos", "ir a su oficina", "local", "sede", "donde los encuentro", "presencialmente"],
     no: ["=en mi local", "=vender en", "venta presencial", "vender presencial", "tiendas"],
-    r: "Para coordinar una reunión presencial o virtual, lo mejor es que Ingrid, nuestra Asesora Comercial, te contacte y agende contigo. La Fotografía Comercial Xsell también puede ser virtual o presencial. ¿Te dejo el formulario para que te escriba?", lead: true },
+    r: "Para coordinar una reunión presencial o virtual, lo mejor es que Ingrid, nuestra Gestora de Conexiones Estratégicas, te contacte y agende contigo. La Fotografía Comercial Xsell también puede ser virtual o presencial. ¿Te dejo el formulario para que te escriba?", lead: true },
   { id: "horario", pr: 4,
     k: ["horario", "hora", "atienden", "abiertos"],
     p: ["horario", "a que hora atienden", "atienden sabados", "atienden domingos", "hora de atencion", "estan abiertos", "a que hora", "dias de atencion", "fines de semana"],
@@ -93,11 +93,11 @@
     k: ["equipo", "personas", "trabajadores", "gerente", "fundador", "dueno"],
     p: ["gerente general|1.5", "=quienes trabajan", "=quien esta detras", "equipo", "quienes trabajan", "cuantas personas", "cuantos son", "cuantos trabajadores", "cuantos empleados", "tamano de la empresa", "personal", "quien esta detras", "fundador", "dueno de xsell", "gerente de xsell"],
     no: ["=tengo equipo", "=si tengo", "mi equipo", "nuestro equipo", "equipo de ventas propio", "ya tengo", "no tengo", "tengo un equipo", "equipo comercial propio"],
-    r: "Detrás de Xsell hay un equipo comercial real, con nombre y cargo, no un centro de llamadas anónimo: asesores comerciales, analítica que mide cada etapa y operaciones que pone en marcha cada modelo. Tu primer contacto es Ingrid, nuestra Asesora Comercial. Puedes conocer más en la sección Nosotros." },
+    r: "Detrás de Xsell hay un equipo comercial real, con nombre y cargo, no un centro de llamadas anónimo: asesores comerciales, analítica que mide cada etapa y operaciones que pone en marcha cada modelo. Tu primer contacto es Ingrid, nuestra Gestora de Conexiones Estratégicas. Puedes conocer más en la sección Nosotros." },
   { id: "ingrid", pr: 5,
     k: ["ingrid", "asesora", "contacto", "atiende"],
-    p: ["=quien me atiende", "=me va a atender", "=quien me va a atender", "ingrid|1.6", "ingrid", "quien es ingrid", "asesora comercial", "con quien hablo para contratar", "persona de contacto"],
-    r: "Ingrid es nuestra Asesora Comercial y tu primer contacto en Xsell: te acompaña desde la Fotografía Comercial hasta la asesoría comercial. Si quieres que te escriba, déjame tus datos aquí mismo.", lead: true },
+    p: ["=quien me atiende", "=me va a atender", "=quien me va a atender", "ingrid|1.6", "ingrid", "quien es ingrid", "asesora comercial", "gestora de conexiones", "con quien hablo para contratar", "persona de contacto"],
+    r: "Ingrid es nuestra Gestora de Conexiones Estratégicas y tu primer contacto en Xsell: te acompaña desde la Fotografía Comercial hasta la asesoría comercial. Si quieres que te escriba, déjame tus datos aquí mismo.", lead: true },
   { id: "kam", pr: 5,
     k: ["kam", "gerente", "cuenta"],
     p: ["que es un kam", "kam", "gerente de cuenta", "que es kam", "key account"],
@@ -364,7 +364,7 @@
     k: ["contacten", "contactar", "llamen", "llamar", "escriban", "asesor", "hablar", "humano", "urgente", "comunicarme", "comunicar", "telefono", "correo", "numero"],
     p: ["=conversar con un asesor", "=hablar con un asesor", "conversar asesor|1.6", "=llamarme", "=pueden llamarme", "=me llaman", "=me pueden llamar", "=llamenme manana", "=me pueden escribir", "=pasame su numero", "=su numero", "=me escriben ustedes", "contactar", "=contacto", "quiero que me llamen", "llamenme", "que me llamen", "que me escriban", "escribanme", "contactenme", "quiero hablar con alguien", "hablar con un asesor", "hablar con una persona", "hablar con un humano", "hablar con ventas", "quiero una propuesta", "quiero contratar", "=como contrato", "contratar", "contratarlos", "numero de telefono", "su telefono", "telefono de xsell", "su whatsapp", "numero de whatsapp", "escribirles por whatsapp", "su correo", "correo de contacto", "email de contacto", "correo de ingrid", "llamarlos", "como los contacto", "datos de contacto", "un asesor", "asesor comercial", "atencion humana"],
     
-    r: ["¡Con gusto{,nombre}! Déjame tus datos aquí mismo y Ingrid, nuestra Asesora Comercial, o un KAM te contacta directamente para preparar tu propuesta. Así no tienes que esperar ni escribir a otro lado.", "¡Claro! Completa el formulario de aquí abajo (nombre, empresa, celular y correo) y te contactamos pronto. Es la forma más rápida de hablar con una persona de nuestro equipo."],
+    r: ["¡Con gusto{,nombre}! Déjame tus datos aquí mismo y Ingrid, nuestra Gestora de Conexiones Estratégicas, o un KAM te contacta directamente para preparar tu propuesta. Así no tienes que esperar ni escribir a otro lado.", "¡Claro! Completa el formulario de aquí abajo (nombre, empresa, celular y correo) y te contactamos pronto. Es la forma más rápida de hablar con una persona de nuestro equipo."],
     lead: true, acciones: true },
   { id: "cuando_contactan", pr: 6,
     k: ["formulario", "esperando", "respondieron", "contactaron", "llamaron"],
@@ -420,7 +420,7 @@
     r: function (E) {
       if (E.sinLeads && E.sinBase) return "Gracias por la honestidad{,nombre}, así te puedo responder igual de claro: nosotros no generamos interesados ni hacemos publicidad; somos expertos en convertir en ventas a los que ya llegan o a una base de datos que ya tengas. Si hoy no tienes ni lo uno ni lo otro, el primer paso es generar demanda con campañas (tu equipo o una agencia de publicidad). Cuando empiecen a llegar interesados, ahí sí multiplicamos tus resultados para que ninguno se pierda.";
       E.sinVeces = (E.sinVeces || 0) + 1;
-      if (E.sinVeces >= 3 && !E.sinBase) { E.forzarLead = true; return "Lo tengo claro{,nombre}, y gracias por insistir: así sé qué es lo que de verdad te importa. Para conseguir más interesados, lo mejor es que lo converses con Ingrid, nuestra Asesora Comercial: ella te puede orientar sobre cómo complementarlo y si en tu caso podemos aportar. ¿Te parece si me dejas tus datos?"; }
+      if (E.sinVeces >= 3 && !E.sinBase) { E.forzarLead = true; return "Lo tengo claro{,nombre}, y gracias por insistir: así sé qué es lo que de verdad te importa. Para conseguir más interesados, lo mejor es que lo converses con Ingrid, nuestra Gestora de Conexiones Estratégicas: ella te puede orientar sobre cómo complementarlo y si en tu caso podemos aportar. ¿Te parece si me dejas tus datos?"; }
       if (E.ultimo === "sin_prospectos" && !E.sinBase) return "Te escucho{,nombre}: tu dolor principal hoy es que no llegan interesados, y no quiero darte vueltas. Eso se resuelve generando demanda (campañas, redes, alianzas), y no es lo que hacemos nosotros. Lo que sí te puedo ofrecer es esto: cuando actives esa demanda, nosotros nos encargamos de que cada interesado se convierta en venta. ¿Tienes al menos clientes antiguos o una lista de contactos? Con eso ya podríamos empezar.";
       if (E.sinBase) return "Entendido{,nombre}. Sin base de datos, lo que necesitamos para trabajar son interesados que ya lleguen por tus campañas, redes o web: nosotros les damos seguimiento y los convertimos en ventas. Si hoy no te llega casi nadie, conviene primero activar la generación de demanda con tu equipo o una agencia de publicidad, y nosotros entramos a convertirla.";
       return "Te entiendo{,nombre}, y te respondo con transparencia: nosotros no generamos interesados ni hacemos publicidad. Somos especialistas en lo que pasa después: convertir en ventas a los interesados que llegan y a tu base de datos. Si hoy te llegan pocos, primero conviene sumar campañas con tu equipo o una agencia; pero ojo, muchas veces el problema no es cuántos llegan, sino cuántos se pierden. ¿Tienes alguna base de clientes o contactos antiguos que no estés trabajando?";
